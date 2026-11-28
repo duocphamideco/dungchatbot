@@ -1,0 +1,5 @@
+DUNG CHATBOT - CÀI ĐẶT ỨNG DỤNG (PWA)
+1. Tải cả thư mục (index.html, manifest.json, sw.js, icon-*.png) lên một host HTTPS (GitHub Pages, Netlify, Firebase Hosting...). Giữ nguyên các file cùng 1 thư mục.
+2. Android (Chrome): mở link -> bấm nút "📲 Cài ứng dụng" (hoặc menu ⋮ -> Thêm vào màn hình chính).
+3. iPhone (Safari): mở link -> nút Chia sẻ -> "Thêm vào MH chính".
+4. Mật khẩu mặc định: minhtriet2026. Đổi bằng nút "⚙ Đổi mật khẩu" (góc phải trên) sau khi đăng nhập. Mật khẩu lưu (dạng mã hoá SHA-256) trong localStorage của từng máy.
