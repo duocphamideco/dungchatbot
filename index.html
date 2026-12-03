@@ -13,7 +13,7 @@
 .card button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:12px;background:linear-gradient(90deg,#1e7bff,#22d3ff);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .card .ghost{background:transparent;border:1px solid #2fa8ff88}.msg{min-height:18px;font-size:13px;color:#ff8a8a;margin-top:8px}.msg.ok{color:#7dffb2}
 #cfgbtn{position:fixed;top:12px!important;right:12px!important;z-index:2147483000;border:0;border-radius:20px;padding:8px 12px;background:#0b1730;color:#fff;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 12px #0003}
-#instbtn{position:fixed;top:12px!important;right:150px!important;z-index:2147483000;border:0;border-radius:20px;padding:8px 12px;background:#1e7bff;color:#fff;font:600 13px system-ui;cursor:pointer;display:none}
+#instbtn{position:fixed;top:12px!important;right:260px!important;z-index:2147483000;border:0;border-radius:20px;padding:8px 12px;background:#1e7bff;color:#fff;font:600 13px system-ui;cursor:pointer;display:none}
 </style></head><body>
 <div id="gate"><form class="card" id="gf"><img src="icon-192.png" alt=""><h2>Dung Chatbot</h2>
 <input id="gp" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" autofocus>
@@ -33,7 +33,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
   function fetch(resource,opts){
     var url=String((resource&&resource.url)||resource||'');
     if(/^https?:\/\/(?:api\.b\.ai|api\.deepseek\.com|[^/]*dashscope[^/]*|generativelanguage\.googleapis\.com)(?:\/|$)/i.test(url))
-      return Promise.reject(new Error('IDECO chỉ dùng GPT 6.1 Terra / Gemini 4 Carbon / Gemini 4 Argon qua KIE. Đường AI cũ đã bị chặn.'));
+      return Promise.reject(new Error('IDECO chỉ dùng GPT 6.1 Terra / Mr Dũng - Video cao cấp / Gemini 4 Argon qua KIE. Đường AI cũ đã bị chặn.'));
     if(/^https:\/\/api\.kie\.ai\//i.test(url)){
       var path=url.replace(/^https:\/\/api\.kie\.ai/i,'').split('?')[0];
       if(path==='/api/v1/jobs/createTask'){
@@ -45,7 +45,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
       }
       if(/(?:responses|completions|generateContent|messages|jobs\/createTask)/i.test(path)
         && path!=='/codex/v1/responses' && path!=='/gemini-4-argon-openai/v1/chat/completions' && path!=='/gemini-4-carbon-openai/v1/chat/completions')
-        return Promise.reject(new Error('KIE-only: đường model ngoài GPT 6.1 Terra / Gemini 4 Carbon / Gemini 4 Argon không được phép.'));
+        return Promise.reject(new Error('KIE-only: đường model ngoài GPT 6.1 Terra / Mr Dũng - Video cao cấp / Gemini 4 Argon không được phép.'));
       if(path==='/codex/v1/responses'||path==='/gemini-4-argon-openai/v1/chat/completions'||path==='/gemini-4-carbon-openai/v1/chat/completions'){
         try{var obj=JSON.parse(opts&&opts.body||'{}');
           var expected=path==='/codex/v1/responses'?'gpt-6-1-terra':(path==='/gemini-4-carbon-openai/v1/chat/completions'?'gemini-4-carbon':'gemini-4-argon');
@@ -1156,6 +1156,13 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
   }
   trietPromoteTopLayer(false);
   var shadow = (window.__idecoCompactRoot||function(r){return r;})(hostEl.attachShadow({ mode: "open" }));
+  /* 🎬 VIDEO MOTION (Mr Dũng - Video cao cấp) — mở Motion Studio ngay trong AI-AGENT-IDECO */
+  shadow.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest && ev.target.closest("[data-motion-studio]");
+    if (!t) return; ev.preventDefault(); ev.stopPropagation();
+    if (typeof window.IDECO_MOTION_OPEN === "function") window.IDECO_MOTION_OPEN();
+    else alert("Chưa nạp Motion Studio (khối IDECO MOTION STUDIO).");
+  }, true);
 
   // Preserve IDECO conversation/top-layer state while Huyen owns the full screen.
   var huyenPriorityStyle = document.createElement('style');
@@ -1809,6 +1816,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     '        <button type="button" class="tr-welcome-card" data-quick="image">🖼 Phân tích ảnh<small>Dán ảnh hoặc chọn từ máy</small></button>',
     '        <button type="button" class="tr-welcome-card" data-quick="web">💻 Tạo / sửa website<small>HTML · Preview · Artifacts</small></button>',
     '        <button type="button" class="tr-welcome-card tr-slide-studio-cta" data-quick="slides">🎞 SLIDE STUDIO<small style="color:rgba(255,255,255,.86)">Deck đẹp · ảnh đính kèm · hình minh họa · PPTX</small></button>',
+    '        <button type="button" class="tr-welcome-card tr-slide-studio-cta" data-motion-studio="1" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">🎬 VIDEO MOTION<small style="color:rgba(255,255,255,.86)">Mr Dũng - Video cao cấp · GSAP · 3D · thuyết minh · 720p/1080p</small></button>',
     '        <button type="button" class="tr-welcome-card" data-quick="expert">🎓 Hỏi ở chế độ chuyên gia<small>Phân tích sâu theo dữ liệu đã cung cấp</small></button>',
     '      </div>',
     '    </div>',
@@ -1817,6 +1825,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
 
     '  <div class="tr-quick-row" id="tr-quick-row">',
     '    <button type="button" class="tr-quick-btn tr-slide-studio-cta" data-quick="slides">🎞 SLIDE STUDIO</button>',
+    '    <button type="button" class="tr-quick-btn tr-slide-studio-cta" data-motion-studio="1" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)">🎬 VIDEO MOTION</button>',
     '    <button type="button" class="tr-quick-btn" data-quick="file">📎 Phân tích file</button>',
     '    <button type="button" class="tr-quick-btn" data-quick="summary">📝 Tóm tắt</button>',
     '    <button type="button" class="tr-quick-btn" data-quick="web">🧩 HTML / Artifacts</button>',
@@ -1941,7 +1950,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     "    <label>Phiên bản trợ lý Huyền</label>",
     '    <select id="tr-set-provider">',
     '      <option value="astra">GPT 6.1 Terra · KIE · chính</option>',
-    '      <option value="carbon">Gemini 4 Carbon · KIE · cao cấp</option>',
+    '      <option value="carbon">Mr Dũng - Video cao cấp · KIE · cao cấp</option>',
     '      <option value="argon">Gemini 4 Argon · KIE · dự phòng (chỉ dùng khi Terra lỗi)</option>',
     "    </select>",
     '    <div class="tr-hint tr-hidden" id="tr-kie-credit-settings" style="margin-top:7px;padding:8px 10px;border:1px solid var(--tr-border);border-radius:9px;">⚡ Kie.ai Credit: đang kiểm tra...</div>',
@@ -2092,7 +2101,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     '      <label class="tr-erp-inline"><input type="checkbox" id="tr-erp-enabled"> Hiện nút “🔗 Kết nối ERP” ngoài khung chat</label>',
     '      <label class="tr-erp-inline"><input type="checkbox" id="tr-erp-auto-switch"> Tự chuyển chế độ AI khi kết nối ERP thành công</label>',
     '      <label>AI phân tích khi ERP đã kết nối</label>',
-    '      <select id="tr-erp-ai-model"><option value="terra">GPT 6.1 Terra · KIE (mặc định)</option><option value="carbon">Gemini 4 Carbon · KIE · cao cấp</option></select>',
+    '      <select id="tr-erp-ai-model"><option value="terra">GPT 6.1 Terra · KIE (mặc định)</option><option value="carbon">Mr Dũng - Video cao cấp · KIE · cao cấp</option></select>',
     '      <div class="tr-hint" id="tr-erp-mode-note" role="status" aria-live="polite">Khi ngắt ERP sẽ tự trở lại chế độ trò chuyện. Chỉ chuyển khi kết nối được xác thực; không sửa cấu hình Firebase.</div>',
     '      <label>Tên miền ERP được phép (cách nhau bởi dấu phẩy)</label>',
     '      <input type="text" id="tr-erp-hosts" placeholder="erp-ideco.skyit.vn">',
@@ -2103,7 +2112,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     '      <label>Số dòng tối đa mỗi lần đọc / xuất file</label>',
     '      <input type="number" id="tr-erp-rows" min="100" max="100000" step="100">',
     '      <label class="tr-erp-inline"><input type="checkbox" id="tr-erp-confirm"> Hỏi xác nhận trước khi bấm nút có thể thay đổi dữ liệu (khuyến nghị)</label>',
-    '      <div class="tr-hint">Model khi kết nối ERP/MISA: <b>GPT 6.1 Terra</b> (mặc định) hoặc <b>Gemini 4 Carbon</b> (cao cấp). Carbon lỗi/quá tải tự chuyển sang Terra. Trợ lý dùng chính phiên đăng nhập ERP của người dùng, chỉ đọc dữ liệu qua OData; không lưu mật khẩu.</div>',
+    '      <div class="tr-hint">Model khi kết nối ERP/MISA: <b>GPT 6.1 Terra</b> (mặc định) hoặc <b>Mr Dũng - Video cao cấp</b> (cao cấp). Carbon lỗi/quá tải tự chuyển sang Terra. Trợ lý dùng chính phiên đăng nhập ERP của người dùng, chỉ đọc dữ liệu qua OData; không lưu mật khẩu.</div>',
     '      <button type="button" class="tr-save-btn" id="tr-erp-save" style="margin-top:6px">💾 Lưu cài đặt ERP</button>',
     '    </div>',
     '    <div class="tr-divider"></div>',
@@ -4281,7 +4290,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     var s = loadSettings();
     var targets = [
       { key: "astra", label: "GPT 6.1 Terra (KIE) — chính" },
-      { key: "carbon", label: "Gemini 4 Carbon (KIE) — cao cấp" },
+      { key: "carbon", label: "Mr Dũng - Video cao cấp (KIE) — cao cấp" },
       { key: "argon", label: "Gemini 4 Argon (KIE) — dự phòng" }
     ];
     var lines = ["— SO TỐC ĐỘ CÁC NHÀ CUNG CẤP —", "(mỗi bên nhận cùng một câu hỏi ngắn)", ""];
@@ -9381,7 +9390,7 @@ if (true) { /* file tổng: Chatbot TRIET chạy ở MỌI trang có file tổng
     if (fb === "grok") return "Huyền - Dự phòng";
     if (fb === "astra") return "GPT 6.1 Terra (KIE)";
     if (fb === "gemini") return "Huyền - Nhanh";
-    if (fb === "carbon") return "Gemini 4 Carbon (KIE)";
+    if (fb === "carbon") return "Mr Dũng - Video cao cấp (KIE)";
     if (fb === "argon") return "Gemini 4 Argon (KIE) — dự phòng";
     return "Huyền - AI";
   }
@@ -27493,7 +27502,7 @@ function hash(t){t='dungchatbot|'+t;if(window.crypto&&crypto.subtle){return cryp
 function stored(){var v=ls(K);if(v)return Promise.resolve(v);return hash('minhtriet2026').then(function(h){ls(K,h);return h;});}
 function check(p){return Promise.all([hash(p),stored()]).then(function(a){return a[0]===a[1];});}
 var booted=false;
-function boot(){if(booted)return;booted=true;document.getElementById('gate').style.display='none';document.getElementById('cfgbtn').style.display='block';
+function boot(){if(booted)return;booted=true;window.__dungUnlocked=true;document.getElementById('gate').style.display='none';document.getElementById('cfgbtn').style.display='block';
  var el=document.createElement('script');el.textContent=document.getElementById('triet-src').textContent;document.body.appendChild(el);
  (function op(n){var h=document.getElementById('triet-widget-host');if(h&&h.__trietOpen){try{h.__trietOpen()}catch(e){}}else if(n<40)setTimeout(function(){op(n+1)},150);})(0);}
 try{if(sessionStorage.getItem(S)==='1')boot();}catch(e){}
@@ -27509,7 +27518,7 @@ document.getElementById('pf').onsubmit=function(e){e.preventDefault();var m=docu
  check(a).then(function(ok){if(!ok){m.textContent='Mật khẩu hiện tại không đúng.';return;}
   hash(b).then(function(h){ls(K,h);m.className='msg ok';m.textContent='✔ Đã lưu mật khẩu mới.';p0.value=p1.value=p2.value='';});});};
 function raise(el){try{if(el.matches(':popover-open'))el.hidePopover();el.showPopover();}catch(e){}}
-setInterval(function(){var c=document.getElementById('cfgbtn');if(booted&&box.style.display==='none'){raise(c);if(ib.style.display==='block')raise(ib);}},1500);
+setInterval(function(){var c=document.getElementById('cfgbtn');var mo=document.getElementById('mo');if(mo&&mo.matches(':popover-open')){try{c.hidePopover()}catch(e){}return;}if(booted&&box.style.display==='none'){raise(c);if(ib.style.display==='block')raise(ib);}},1500);
 /* PWA */
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
 var dp=null,ib=document.getElementById('instbtn');
@@ -27517,4 +27526,201 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 ib.onclick=function(){if(dp){dp.prompt();dp=null;ib.style.display='none';}};
 window.addEventListener('appinstalled',function(){ib.style.display='none';});
 })();
-</script></body></html>
+</script><style>
+#mo-btn{position:fixed;top:12px!important;right:150px!important;left:auto!important;bottom:auto!important;margin:0;border:0;border-radius:20px;padding:8px 12px;background:linear-gradient(90deg,#7c3aed,#22d3ff);color:#fff;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 12px #0003}
+#mo{border:0;margin:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#070d1c;color:#e8f0ff;font:14px system-ui}
+#mo .w{display:flex;height:100%;flex-wrap:wrap;overflow:auto}#mo .l{width:380px;max-width:100%;padding:16px;box-sizing:border-box;overflow:auto;border-right:1px solid #1e2b4a;max-height:100%}
+#mo .r{flex:1;min-width:300px;display:flex;flex-direction:column;padding:16px;box-sizing:border-box;gap:10px}
+#mo h3{margin:0 0 6px;font-size:18px}#mo h4{margin:14px 0 2px;font-size:13px;color:#7dd3fc;border-top:1px solid #1e2b4a;padding-top:10px}
+#mo label{display:block;font-size:12px;color:#9fb3d9;margin:8px 0 4px}#mo label.ck{display:flex;gap:6px;align-items:center;color:#dbe7ff;font-size:13px}
+#mo textarea,#mo select,#mo input[type=text],#mo input[type=file]{width:100%;box-sizing:border-box;background:#0c1630;color:#fff;border:1px solid #2a3c66;border-radius:10px;padding:8px;font:14px system-ui}
+#mo textarea{min-height:90px;resize:vertical}#mo .row{display:flex;gap:8px}#mo .row>*{flex:1;min-width:0}
+#mo button.b{border:0;border-radius:10px;padding:10px 12px;margin-top:8px;font:600 13px system-ui;cursor:pointer;background:#1e7bff;color:#fff}
+#mo button.g{background:#16233f;border:1px solid #2a3c66}#mo button:disabled{opacity:.5;cursor:wait}#mo .full{width:100%}
+#mo .st{font-size:12px;color:#9fb3d9;min-height:16px;margin-top:8px;white-space:pre-wrap}
+#mo .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#mo .thumbs div{position:relative}#mo .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:1px solid #2a3c66}
+#mo .thumbs span{position:absolute;top:-6px;right:-6px;background:#e11d48;color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;line-height:18px;text-align:center;cursor:pointer}
+#mo .stage{flex:1;display:flex;align-items:center;justify-content:center;background:#02060f;border-radius:14px;overflow:hidden;position:relative;min-height:260px}
+#mo .frame{position:absolute;transform-origin:center center;background:#000}#mo iframe{border:0;width:100%;height:100%;display:block}
+#mo .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#mo .ctl button{margin:0}#mo input[type=range]{flex:1;min-width:120px}
+#mo .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+#mo .info{font-size:12px;color:#9fb3d9}
+</style>
+<div id="mo" popover="manual"><button class="x" id="mo-x" title="Đóng">✕</button><div class="w">
+<div class="l"><h3>🎬 Motion Studio · Mr Dũng - Video cao cấp</h3>
+<label>Mô tả video motion</label><textarea id="mo-p" placeholder="VD: Video giới thiệu kem chống nắng UVS: tiêu đề bay vào, 3 ưu điểm hiện lần lượt, logo và hotline ở cuối, tông xanh dương sang trọng"></textarea>
+<div class="row"><div><label>Thời lượng (giây)</label><input id="mo-d" type="text" inputmode="numeric" placeholder="Tự động"></div>
+<div><label>Khung hình</label><select id="mo-a"><option value="16:9">16:9 ngang</option><option value="9:16">9:16 dọc</option><option value="1:1">1:1 vuông</option><option value="4:5">4:5 Facebook</option></select></div>
+<div><label>Chất lượng</label><select id="mo-q"><option value="1080">1080p</option><option value="720">720p</option></select></div></div>
+<div class="info">Để trống thời lượng = tự động (theo lời thuyết minh hoặc AI tự chọn). Nhập bao nhiêu giây cũng được, tối đa 600.</div>
+<label>Phong cách</label><select id="mo-s"><option>Hiện đại, sang trọng</option><option>Năng động, trẻ trung</option><option>Kinetic typography (chữ chuyển động)</option><option>Infographic số liệu</option><option>Tối giản, doanh nghiệp</option><option>Quảng cáo sản phẩm điện ảnh</option></select>
+<label class="ck"><input type="checkbox" id="mo-3d"> 🧊 Dùng 3D (three.js): vật thể 3D, camera bay, ánh sáng</label>
+<h4>🖼 Ảnh tham chiếu</h4>
+<input id="mo-img" type="file" accept="image/*" multiple><div class="thumbs" id="mo-th"></div>
+<label class="ck"><input type="checkbox" id="mo-use" checked> Đưa ảnh vào video (logo, sản phẩm…); bỏ chọn = chỉ tham khảo phong cách</label>
+<h4>🎙 Lồng tiếng / Thuyết minh</h4>
+<select id="mo-vm"><option value="none">Không lồng tiếng</option><option value="auto">Thuyết minh: AI tự viết lời theo mô tả</option><option value="own">Lồng tiếng theo lời tôi nhập</option></select>
+<textarea id="mo-vt" style="min-height:70px;display:none" placeholder="Lời thuyết minh (AI viết sẽ hiện ở đây, sửa được)"></textarea>
+<div class="row" id="mo-vr" style="display:none"><div><label>Giọng đọc</label><select id="mo-vv"><option value="Fola">Nữ · Huyền (miền Nam)</option><option value="Kore">Nữ · chắc, rõ</option><option value="Aoede">Nữ · nhẹ nhàng</option><option value="Charon">Nam · trầm ấm</option><option value="Puck">Nam · trẻ trung</option></select></div>
+<div><label>Âm sắc</label><select id="mo-vs"><option>ấm, chuyên nghiệp, truyền cảm như quảng cáo</option><option>năng động, hào hứng</option><option>điềm tĩnh, tin cậy như bản tin</option></select></div></div>
+<button class="b g full" id="mo-vtest" type="button" style="display:none">🎧 Tạo &amp; nghe thử giọng</button>
+<label class="ck"><input type="checkbox" id="mo-sub" checked> Hiện phụ đề theo lời thuyết minh</label>
+<label>Nhạc nền (tuỳ chọn)</label><input id="mo-au" type="file" accept="audio/*">
+<div class="row"><div><label>Âm lượng nhạc nền: <b id="mo-mvv">25%</b></label><input id="mo-mv" type="range" min="0" max="100" value="25"></div></div>
+<button class="b full" id="mo-go" type="button">✨ Tạo video motion</button>
+<h4>✏️ Sửa video</h4><textarea id="mo-e" style="min-height:56px" placeholder="VD: đổi nền đỏ cam, chữ to hơn, xoay sản phẩm 3D chậm hơn"></textarea>
+<button class="b g full" id="mo-ed" type="button">✏️ Sửa theo yêu cầu</button>
+<div class="st" id="mo-st"></div></div>
+<div class="r"><div class="stage" id="mo-stage"><div class="frame" id="mo-fr"><iframe id="mo-if" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+<div class="ctl"><button class="b" id="mo-pl" type="button">▶ Phát</button><input id="mo-sk" type="range" min="0" max="1000" value="0"><span id="mo-t">0.0s</span></div>
+<div class="ctl"><button class="b" id="mo-rec" type="button">⏺ Xuất video</button><button class="b g" id="mo-dl" type="button">⬇ HTML</button><button class="b g" id="mo-hf" type="button">⬇ Gói HyperFrames</button><button class="b g" id="mo-va" type="button">⬇ Giọng đọc</button><span class="info" id="mo-res"></span></div>
+</div></div></div>
+<script>
+(function(){
+if(window.__IDECO_MOTION_STUDIO__)return;window.__IDECO_MOTION_STUDIO__=true;
+var KEY='6a11cd4b360b77e7cd515b8296a00e6a',CARBON='https://api.kie.ai/gemini-4-carbon-openai/v1/chat/completions';
+var $=function(i){return document.getElementById(i)};
+var S={html:'',W:1920,H:1080,dur:15,imgs:[],voice:null,cues:[],music:null,lastPrompt:''};
+function st(t){$('mo-st').textContent=t;}
+function raise(el){try{if(el.matches(':popover-open'))el.hidePopover();el.showPopover();}catch(e){}}
+$('mo-x').onclick=function(){stopAll();$('mo').hidePopover();};
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
+/* ---------- kích thước ---------- */
+function size(){var q=+$('mo-q').value,a=$('mo-a').value.split(':').map(Number),W,H;
+ if(a[0]>=a[1]){H=q;W=Math.round(q*a[0]/a[1]/2)*2;}else{W=q;H=Math.round(q*a[1]/a[0]/2)*2;}
+ S.W=W;S.H=H;$('mo-res').textContent=W+'×'+H;fit();}
+['mo-a','mo-q'].forEach(function(i){$(i).onchange=size;});
+function fit(){var s=$('mo-stage'),fr=$('mo-fr');fr.style.width=S.W+'px';fr.style.height=S.H+'px';var k=Math.min(s.clientWidth/S.W,s.clientHeight/S.H)||.3;fr.style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);
+function reqDur(){var v=parseFloat(String($('mo-d').value).replace(',','.'));return v>0?Math.min(600,Math.max(2,v)):0;}
+/* ---------- giao diện lồng tiếng ---------- */
+$('mo-vm').onchange=function(){var on=this.value!=='none';$('mo-vt').style.display=$('mo-vr').style.display=$('mo-vtest').style.display=on?'':'none';
+ $('mo-vt').placeholder=this.value==='own'?'Nhập lời lồng tiếng của bạn':'Lời thuyết minh (để trống: AI tự viết khi bấm Tạo; viết xong vẫn sửa được)';};
+$('mo-mv').oninput=function(){$('mo-mvv').textContent=this.value+'%';};
+$('mo-au').onchange=function(){var f=this.files[0];S.music=null;if(!f)return;f.arrayBuffer().then(function(b){S.music={buf:b,url:URL.createObjectURL(f)};});};
+/* ---------- ảnh tham chiếu ---------- */
+$('mo-img').onchange=function(){Array.from(this.files).slice(0,8).forEach(function(f){var rd=new FileReader();rd.onload=function(){shrink(rd.result,1600).then(function(d){S.imgs.push({name:f.name,data:d,url:''});thumbs();});};rd.readAsDataURL(f);});this.value='';};
+function shrink(d,max){return new Promise(function(res){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height));if(k===1&&d.length<1.5e6)return res(d);
+ var c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL(/png/.test(d.slice(0,30))?'image/png':'image/jpeg',.9));};im.onerror=function(){res(d)};im.src=d;});}
+function thumbs(){var t=$('mo-th');t.innerHTML='';S.imgs.forEach(function(x,i){var d=document.createElement('div');d.innerHTML='<img title="Ảnh '+(i+1)+'"><span>×</span>';d.firstChild.src=x.data;d.lastChild.onclick=function(){S.imgs.splice(i,1);thumbs();};t.appendChild(d);});}
+function upload(x,i){if(x.url)return Promise.resolve(x.url);var mime=(x.data.match(/^data:([^;]+)/)||[])[1]||'image/jpeg',ext=/png/.test(mime)?'png':/webp/.test(mime)?'webp':'jpg';
+ return fetch('https://kieai.redpandaai.co/api/file-base64-upload',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({base64Data:x.data,uploadPath:'triet/motion-references',fileName:'motion-'+Date.now()+'-'+(i+1)+'.'+ext})})
+ .then(function(r){return r.json()}).then(function(j){var d=j&&j.data||j,u=d&&(d.downloadUrl||d.fileUrl||d.url);if(!u)throw new Error('Không tải được ảnh '+(i+1)+' lên Kie');x.url=u;return u;});}
+/* ---------- gọi Carbon ---------- */
+function call(msgs,effort){return fetch(CARBON,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},
+ body:JSON.stringify({model:'gemini-4-carbon',messages:msgs,stream:false,reasoning_effort:effort||'medium',include_thoughts:false})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok||j.error||(j.code&&j.code!==200&&!j.choices))throw new Error((j.error&&(j.error.message||j.error))||j.msg||('HTTP '+r.status));
+ var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(Array.isArray(c))c=c.map(function(p){return p.text||''}).join('');if(!c)throw new Error('Mr Dũng không trả nội dung');return c;});});}
+function extract(t){var m=t.match(/```html\s*([\s\S]*?)```/i)||t.match(/```\s*(<!DOCTYPE[\s\S]*?)```/i);var h=(m?m[1]:t).trim();if(!/<html|<!doctype/i.test(h))throw new Error('Mr Dũng không trả về HTML hợp lệ');return h;}
+/* ---------- giọng đọc KIE (Gemini 3.8 Flash-Lite TTS, như Huyền) ---------- */
+async function tts(text){
+ var c=await fetch('https://api.kie.ai/api/v1/jobs/createTask',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY},body:JSON.stringify({model:'google/gemini-3-8-flash-lite-tts',input:{temperature:.7,
+  scene:'Thuyết minh cho video quảng cáo/giới thiệu của công ty IDECO.',sample_context:'Người đọc thuyết minh tiếng Việt chuẩn, rõ ràng, tự nhiên.',
+  speakers:[{speaker_id:'Speaker 1',voice_name:$('mo-vv').value}],dialogue_turns:[{speaker_id:'Speaker 1',style:'Giọng thuyết minh tiếng Việt '+$('mo-vs').value+'; nhịp đều, ngắt nghỉ tự nhiên, đọc rõ số và tên thương hiệu.',text:text}]}})});
+ var j=await c.json().catch(function(){return{}});if(!c.ok||Number(j.code||200)!==200)throw new Error('TTS: '+(j.msg||('HTTP '+c.status)));
+ var id=j.data&&j.data.taskId;if(!id)throw new Error('TTS không trả mã tác vụ');
+ for(var n=0;n<150;n++){await sleep(n?1200:600);var r=await fetch('https://api.kie.ai/api/v1/jobs/recordInfo?taskId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+KEY},cache:'no-store'});
+  var d=(await r.json().catch(function(){return{}})).data||{},s=String(d.state||'').toLowerCase();
+  if(s==='fail')throw new Error('TTS lỗi: '+(d.failMsg||d.failCode||''));
+  if(s==='success'){var o={};try{o=JSON.parse(d.resultJson||'{}')}catch(e){}var u=o.resultUrls||o.result_urls||o.urls||o.url;u=Array.isArray(u)?u[0]:u;if(!u)throw new Error('TTS không trả file');return u;}}
+ throw new Error('TTS quá thời gian');}
+async function loadVoice(url){var v={url:url,buf:null,dur:0};
+ try{var r=await fetch(url);if(r.ok){v.buf=await r.arrayBuffer();v.blob=URL.createObjectURL(new Blob([v.buf]));var ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);v.dur=(await ac.decodeAudioData(v.buf.slice(0))).duration;}}catch(e){}
+ if(!v.dur)v.dur=await new Promise(function(res){var a=new Audio();a.preload='metadata';a.onloadedmetadata=function(){res(a.duration||0)};a.onerror=function(){res(0)};a.src=url;});
+ return v;}
+function makeCues(text,total,offset){var parts=text.replace(/\s+/g,' ').trim().split(/(?<=[.!?…;:])\s+|\n+/).filter(Boolean),out=[];
+ // tách câu dài thành cụm ~12 từ cho phụ đề dễ đọc
+ parts.forEach(function(p){var w=p.split(' ');for(var i=0;i<w.length;i+=12)out.push(w.slice(i,i+12).join(' '));});
+ var L=out.reduce(function(a,b){return a+b.length},0)||1,t=offset;return out.map(function(s){var d=total*s.length/L,c={start:+t.toFixed(2),end:+(t+d).toFixed(2),text:s};t+=d;return c;});}
+async function narrationText(desc,target){
+ var t=await call([{role:'user',content:'Viết lời thuyết minh tiếng Việt cho video motion sau. '+(target?'Độ dài đọc khoảng '+target+' giây (~'+Math.round(target*2.6)+' từ). ':'Độ dài phù hợp nội dung (thường 15–45 giây). ')+'Câu ngắn, giàu hình ảnh, chuẩn văn quảng cáo, không ghi chú, không tiêu đề, chỉ trả lời thoại.\nMô tả video: '+desc}],'low');
+ return t.replace(/```\w*|```/g,'').replace(/^\s*(lời thuyết minh|thuyết minh)\s*:\s*/i,'').trim();}
+$('mo-vtest').onclick=async function(){busy(true);try{var t=$('mo-vt').value.trim();if(!t){if($('mo-vm').value==='own')throw new Error('Nhập lời lồng tiếng trước');st('⏳ Mr Dũng đang viết lời thuyết minh…');t=await narrationText($('mo-p').value||'video giới thiệu công ty IDECO',reqDur());$('mo-vt').value=t;}
+ st('⏳ Đang tạo giọng đọc…');S.voice=await loadVoice(await tts(t));S.voice.text=t;new Audio(S.voice.blob||S.voice.url).play();st('✔ Giọng đọc '+S.voice.dur.toFixed(1)+'s. Bấm Tạo video để dựng hình khớp giọng.');}catch(e){st('❌ '+e.message);}busy(false);};
+/* ---------- prompt dựng video ---------- */
+function sys(){var three=$('mo-3d').checked;
+ return 'Bạn là đạo diễn motion graphics, viết video bằng HTML + GSAP theo chuẩn HyperFrames. TRẢ VỀ DUY NHẤT một tài liệu HTML hoàn chỉnh trong khối ```html```.\nQUY TẮC BẮT BUỘC:\n'+
+ '- <body> cố định '+S.W+'x'+S.H+' px, margin 0, overflow hidden. Gốc: <div id="stage" data-composition-id="main" data-width="'+S.W+'" data-height="'+S.H+'" data-duration="D">.\n'+
+ '- Nạp GSAP 3.12.5 từ https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js (plugin GSAP cùng phiên bản trên cdnjs được phép). Font từ Google Fonts.\n'+
+ (three?'- DÙNG 3D: nạp three.js r128 từ https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js. Tạo scene/camera/renderer (antialias, setPixelRatio(1), kích thước đúng khung, nằm dưới lớp chữ). KHÔNG dùng requestAnimationFrame: mọi chuyển động 3D (xoay, camera, ánh sáng) điều khiển bằng tl (tween thuộc tính object/camera) và gọi renderer.render(scene,camera) trong tl.eventCallback("onUpdate") và render 1 lần lúc đầu. Vật thể dựng bằng geometry có sẵn + MeshStandardMaterial/MeshPhysicalMaterial, ánh sáng đẹp; ảnh tham chiếu có thể làm texture bằng THREE.TextureLoader với crossOrigin "anonymous".\n':'- Vẽ đồ hoạ bằng CSS/SVG/canvas.\n')+
+ '- DUY NHẤT một timeline: const tl=gsap.timeline({paused:true}); window.__tl=tl; window.__timelines={main:tl}; tổng thời lượng ĐÚNG D giây (thêm tl.set({},{},D) ở cuối). KHÔNG tự play, KHÔNG setTimeout/requestAnimationFrame, KHÔNG random không cố định, KHÔNG repeat:-1. Mọi chuyển động do tl điều khiển để tua được.\n'+
+ '- Không chèn thẻ <audio>/<video>; âm thanh do hệ thống ghép riêng.\n- Chữ tiếng Việt có dấu, lớn, dễ đọc, nằm trong vùng an toàn; phân cảnh rõ, chuyển cảnh mượt, easing chuyên nghiệp; hình ảnh minh hoạ phải khớp với lời thuyết minh ở cùng thời điểm.\n'+
+ '- Phụ đề (nếu có danh sách): một khối #subs ở 1/6 dưới khung, nền mờ, mỗi câu hiện/ẩn ĐÚNG mốc start/end giây.';}
+function userMsg(desc,D,autoDur){var t='Thời lượng D = '+(autoDur?'bạn tự chọn hợp lý (5–60 giây), ghi đúng vào data-duration và timeline':D+' giây')+'. Phong cách: '+$('mo-s').value+'.\nYêu cầu: '+desc;
+ if(S.voice&&S.voice.text)t+='\n\nLỜI THUYẾT MINH (đã có giọng đọc '+S.voice.dur.toFixed(1)+'s, bắt đầu ở giây 0.5) — dựng cảnh khớp từng ý theo mốc sau:\n'+S.cues.map(function(c){return '['+c.start+'-'+c.end+'] '+c.text}).join('\n');
+ if(S.voice&&$('mo-sub').checked)t+='\n\nHIỂN THỊ PHỤ ĐỀ đúng các mốc trên.';
+ var parts=[{type:'text',text:t}];
+ if(S.imgs.length){var use=$('mo-use').checked;parts[0].text+='\n\nẢNH THAM CHIẾU ('+S.imgs.length+' ảnh, xem kèm theo thứ tự). '+(use?'ĐƯA các ảnh này vào video bằng đúng URL sau (thẻ <img> hoặc texture), giữ nguyên tỉ lệ, không méo:\n'+S.imgs.map(function(x,i){return 'Ảnh '+(i+1)+': '+x.url}).join('\n'):'Chỉ dùng để tham khảo phong cách, màu sắc, bố cục; không chèn trực tiếp.');
+  S.imgs.forEach(function(x){parts.push({type:'image_url',image_url:{url:x.url}});});}
+ return parts;}
+/* ---------- tạo video ---------- */
+function busy(b){['mo-go','mo-ed','mo-rec','mo-vtest'].forEach(function(i){$(i).disabled=b;});}
+$('mo-go').onclick=async function(){var desc=$('mo-p').value.trim();if(!desc){st('Nhập mô tả video trước.');return;}
+ size();busy(true);stopAll();try{
+ var D=reqDur(),vm=$('mo-vm').value;
+ if(S.imgs.length){st('⏳ Đang tải '+S.imgs.length+' ảnh tham chiếu lên Kie…');await Promise.all(S.imgs.map(upload));}
+ if(vm!=='none'){var txt=$('mo-vt').value.trim();
+  if(!txt){if(vm==='own')throw new Error('Nhập lời lồng tiếng trước.');st('⏳ Mr Dũng đang viết lời thuyết minh…');txt=await narrationText(desc,D?Math.max(3,D-1.5):0);$('mo-vt').value=txt;}
+  if(!S.voice||S.voice.text!==txt||S.voice.voiceName!==$('mo-vv').value+$('mo-vs').value){st('⏳ Đang tạo giọng đọc (KIE TTS)…');S.voice=await loadVoice(await tts(txt));S.voice.text=txt;S.voice.voiceName=$('mo-vv').value+$('mo-vs').value;}
+  S.cues=makeCues(txt,S.voice.dur,.5);if(!D)D=Math.ceil(S.voice.dur+1.5);else if(D<S.voice.dur+.5)st('⚠ Lời đọc dài '+S.voice.dur.toFixed(1)+'s, hơn thời lượng bạn nhập — vẫn giữ '+D+'s.');
+ }else{S.voice=null;S.cues=[];}
+ st('⏳ Mr Dũng - Video cao cấp đang dựng video'+($('mo-3d').checked?' 3D':'')+' '+S.W+'×'+S.H+(D?' · '+D+'s':'')+'…');
+ S.lastPrompt=desc;S.dur=D||15;
+ var t=await call([{role:'system',content:sys()},{role:'user',content:userMsg(desc,D,!D)}],'medium');load(extract(t),D);
+ }catch(e){st('❌ '+e.message);}busy(false);};
+$('mo-ed').onclick=async function(){var e=$('mo-e').value.trim();if(!S.html){st('Chưa có video để sửa.');return;}if(!e)return;busy(true);stopAll();st('⏳ Mr Dũng đang sửa…');
+ try{var parts=userMsg(S.lastPrompt,S.dur,false);parts[0].text='Video hiện tại:\n```html\n'+S.html+'\n```\nBối cảnh gốc:\n'+parts[0].text+'\n\nSỬA theo yêu cầu sau, giữ nguyên quy tắc, trả lại TOÀN BỘ HTML: '+e;
+  var t=await call([{role:'system',content:sys()},{role:'user',content:parts}],'low');load(extract(t),S.dur);$('mo-e').value='';}catch(x){st('❌ '+x.message);}busy(false);};
+function load(h,D){S.html=h;var f=$('mo-if');f.srcdoc=h;f.onload=function(){var n=0;(function w(){var tl=tlx();if(!tl&&n++<25)return setTimeout(w,200);
+ if(!tl){st('⚠ Video chưa có timeline window.__tl — bấm Sửa với yêu cầu: "dùng đúng window.__tl".');return;}
+ S.dur=Math.max(D||0,tl.duration()||0)||S.dur;tl.progress(0).pause();show(0);
+ st('✔ Xong — '+S.dur.toFixed(1)+'s · '+S.W+'×'+S.H+(S.voice?' · có giọng đọc':'')+'. Bấm ▶ để xem, ⏺ để xuất video.');})();};fit();}
+function tlx(){try{return $('mo-if').contentWindow.__tl;}catch(e){return null;}}
+/* ---------- phát kèm âm thanh ---------- */
+var playing=false,t0=0,ac=null,nodes=[];
+function audioGraph(ctx,dest,offset){var list=[];
+ function add(buf,at,vol){if(!buf)return;return ctx.decodeAudioData(buf.slice(0)).then(function(b){var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(dest);
+  var st0=at-offset;if(st0>=0)s.start(ctx.currentTime+st0);else if(-st0<b.duration)s.start(0,-st0);list.push(s);});}
+ return Promise.all([add(S.voice&&S.voice.buf,.5,1),add(S.music&&S.music.buf,0,$('mo-mv').value/100)]).then(function(){return list;});}
+var fallbackAudio=null;
+function stopAll(){playing=false;$('mo-pl').textContent='▶ Phát';nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];if(ac){ac.close();ac=null;}if(fallbackAudio){fallbackAudio.pause();fallbackAudio=null;}}
+function tick(){var tl=tlx();if(!tl||!playing)return;var t=(performance.now()-t0)/1000;if(t>=S.dur){tl.progress(1);show(S.dur);stopAll();return;}tl.time(t);show(t);requestAnimationFrame(tick);}
+function show(t){$('mo-t').textContent=t.toFixed(1)+' / '+S.dur.toFixed(1)+'s';$('mo-sk').value=Math.round(t/S.dur*1000);}
+$('mo-pl').onclick=async function(){var tl=tlx();if(!tl)return;if(playing){stopAll();return;}var c=tl.time();if(c>=S.dur-.05)c=0;
+ ac=new AudioContext();nodes=await audioGraph(ac,ac.destination,c);
+ if(S.voice&&!S.voice.buf){fallbackAudio=new Audio(S.voice.url);if(c<.5)setTimeout(function(){fallbackAudio&&fallbackAudio.play()},(.5-c)*1000);else{fallbackAudio.currentTime=c-.5;fallbackAudio.play();}}
+ t0=performance.now()-c*1000;playing=true;$('mo-pl').textContent='⏸ Dừng';tick();};
+$('mo-sk').oninput=function(){var tl=tlx();if(!tl)return;stopAll();var t=$('mo-sk').value/1000*S.dur;tl.time(t);show(t);};
+/* ---------- xuất video ---------- */
+$('mo-rec').onclick=async function(){var tl=tlx();if(!tl){st('Chưa có video.');return;}stopAll();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){st('Trình duyệt không hỗ trợ quay. Dùng Chrome/Edge trên máy tính.');return;}
+ busy(true);var fr=$('mo-fr'),ctx=null;
+ try{st('Chọn "Tab này" trong hộp thoại chia sẻ để quay…');
+  var ds=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30,width:{ideal:S.W*2},height:{ideal:S.H*2}},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'});
+  var vt=ds.getVideoTracks()[0];if(window.CropTarget&&vt.cropTo)await vt.cropTo(await CropTarget.fromElement(fr));
+  var tracks=[vt];ctx=new AudioContext();var dest=ctx.createMediaStreamDestination();
+  var hasAudio=(S.voice&&S.voice.buf)||(S.music&&S.music.buf);if(hasAudio)tracks.push(dest.stream.getAudioTracks()[0]);
+  var mime=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
+  var rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mime,videoBitsPerSecond:S.H>=1080?10e6:6e6}),chunks=[];
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};var done=new Promise(function(r){rec.onstop=r;});
+  tl.progress(0).pause();await sleep(700);
+  rec.start(200);if(hasAudio)nodes=await audioGraph(ctx,dest,0);var s0=performance.now();st('⏺ Đang quay '+S.dur.toFixed(1)+'s — đừng chuyển tab…');
+  await new Promise(function(res){(function lp(){var t=(performance.now()-s0)/1000;tl.time(Math.min(t,S.dur));show(Math.min(t,S.dur));if(t<S.dur+.3)requestAnimationFrame(lp);else res();})();});
+  rec.stop();await done;ds.getTracks().forEach(function(t){t.stop()});
+  var ext=/mp4/.test(mime)?'mp4':'webm';dl('motion_'+S.H+'p_'+Date.now()+'.'+ext,new Blob(chunks,{type:mime.split(';')[0]}));
+  st('✔ Đã xuất video '+S.H+'p .'+ext+(S.voice&&!S.voice.buf?'\n⚠ Không ghép được giọng đọc (máy chủ giọng chặn tải trực tiếp) — bấm ⬇ Giọng đọc để ghép tay.':'')+(ext==='webm'?'\n(Chrome bản này chưa hỗ trợ MP4 — WebM vẫn đăng Facebook/YouTube được)':''));
+ }catch(e){st('❌ Không quay được: '+e.message);}finally{nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];if(ctx)ctx.close();busy(false);}};
+function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob instanceof Blob?blob:new Blob([blob]));a.download=name;a.click();}
+$('mo-dl').onclick=function(){if(S.html)dl('motion.html',new Blob([S.html],{type:'text/html'}));};
+$('mo-va').onclick=function(){if(!S.voice){st('Chưa có giọng đọc.');return;}if(S.voice.buf)dl('giong_doc.mp3',new Blob([S.voice.buf],{type:'audio/mpeg'}));else window.open(S.voice.url,'_blank');};
+$('mo-hf').onclick=function(){if(!S.html)return;var h=S.html;
+ if(S.voice)h=h.replace(/<\/body>/i,'<audio id="voice" data-start="0.5" data-track-index="1" src="'+S.voice.url+'"></audio>\n</body>');
+ dl('index.html',new Blob([h],{type:'text/html'}));
+ dl('README_HYPERFRAMES.txt',new Blob(['Gói HyperFrames '+S.W+'x'+S.H+', '+S.dur.toFixed(1)+'s.\nRender: npx hyperframes render index.html -o video.mp4\n'+(S.voice?'Giọng đọc: '+S.voice.url+' (bắt đầu 0.5s)\n':'')+'Remotion: nhúng index.html trong <IFrame>, '+S.W+'x'+S.H+' @30fps, mỗi frame gọi window.__tl.time(frame/30).\n'],{type:'text/plain'}));};
+size();
+window.IDECO_MOTION_OPEN=function(){raise($('mo'));fit();};
+})();
+</script>
+
+
+</body></html>
